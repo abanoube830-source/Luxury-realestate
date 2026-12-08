@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA ESTATES | Ultra-Luxury Global Real Estate</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#070709',
+                            900: '#0C0D10',
+                            850: '#121318',
+                            800: '#181A20',
+                            700: '#242730',
+                        },
+                        gold: {
+                            300: '#E8D5A7',
+                            400: '#D4AF37',
+                            500: '#C59B27',
+                            600: '#9E7B1C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Styles & Ken Burns Animations */
+        body {
+            background-color: #070709;
+            color: #F4F4F6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Ken Burns Keyframe Variations */
+        @keyframes kenBurnsSlowZoomIn {
+            0% {
+                transform: scale(1) translate(0%, 0%);
+            }
+            100% {
+                transform: scale(1.16) translate(-1.5%, -1%);
+            }
+        }
+
+        @keyframes kenBurnsPanRight {
+            0% {
+                transform: scale(1.14) translate(-2%, 1%);
+            }
+            100% {
+                transform: scale(1.04) translate(2%, -1.5%);
+            }
+        }
+
+        @keyframes kenBurnsZoomOutDiagonal {
+            0% {
+                transform: scale(1.18) translate(1.5%, -1.5%);
+            }
+            100% {
+                transform: scale(1.02) translate(-1%, 1%);
+            }
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hero-slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            will-change: transform;
+        }
+
+        .hero-slide.active .anim-1 {
+            animation: kenBurnsSlowZoomIn 14s ease-in-out forwards;
+        }
+
+        .hero-slide.active .anim-2 {
+            animation: kenBurnsPanRight 14s ease-in-out forwards;
+        }
+
+        .hero-slide.active .anim-3 {
+            animation: kenBurnsZoomOutDiagonal 14s ease-in-out forwards;
+        }
+
+        .paused-anim .hero-slide-img {
+            animation-play-state: paused !important;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-nav {
+            background: rgba(7, 7, 9, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+        }
+
+        .glass-card {
+            background: rgba(18, 19, 24, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-search {
+            background: rgba(12, 13, 16, 0.82);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070709;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #242730;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Gold Shimmer Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8219 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Progress bar for slideshow */
+        @keyframes slideProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .progress-active {
+            animation: slideProgress 8s linear forwards;
+        }
+        .paused-anim .progress-active {
+            animation-play-state: paused !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-obsidian-950">
+
+    <!-- Toast Notification Banner (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Sticky Glassmorphism Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 py-4 px-4 sm:px-8 lg:px-14">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full border border-gold-400/60 flex items-center justify-center bg-obsidian-900/80 group-hover:border-gold-400 transition-colors">
+                    <span class="font-serif text-gold-400 text-xl font-semibold tracking-wider">A</span>
+                </div>
+                <div>
+                    <span class="font-serif text-lg sm:text-xl tracking-[0.22em] text-white font-semibold block leading-none">AURELIA</span>
+                    <span class="text-[10px] tracking-[0.35em] text-gold-400 uppercase block mt-1">Estates & Private Office</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.18em] font-medium text-gray-300">
+                <a href="#properties" class="hover:text-gold-400 transition-colors py-2">Properties</a>
+                <a href="#philosophy" class="hover:text-gold-400 transition-colors py-2">Lifestyle & Heritage</a>
+                <a href="#valuation" class="hover:text-gold-400 transition-colors py-2">Valuation</a>
+                <a href="#agents" class="hover:text-gold-400 transition-colors py-2">Advisors</a>
+                <a href="#contact" class="hover:text-gold-400 transition-colors py-2">Contact</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3">
+                <!-- Saved Favorites Counter Button -->
+                <button onclick="toggleFavoritesFilter()" id="nav-fav-btn" title="View Saved Properties" class="relative p-2.5 rounded-full border border-white/15 bg-obsidian-900/60 hover:border-gold-400/60 text-gray-200 hover:text-gold-400 transition-all">
+                    <i class="fa-regular fa-heart text-sm"></i>
+                    <span id="fav-count" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-gold-400 text-obsidian-950 text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <!-- Schedule Private Viewing CTA -->
+                <button onclick="openViewingModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300 text-obsidian-950 text-xs font-semibold uppercase tracking-[0.14em] hover:shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-all transform hover:-translate-y-0.5">
+                    <span>Schedule Private Viewing</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-full border border-white/15 bg-obsidian-900/70 text-white hover:text-gold-400">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-4 rounded-2xl glass-card p-6 border border-gold-400/20">
+            <div class="flex flex-col space-y-4 text-xs uppercase tracking-[0.2em] text-gray-200">
+                <a href="#properties" onclick="toggleMobileMenu()" class="hover:text-gold-400 py-1.5 border-b border-white/5">Properties</a>
+                <a href="#philosophy" onclick="toggleMobileMenu()" class="hover:text-gold-400 py-1.5 border-b border-white/5">Lifestyle & Heritage</a>
+                <a href="#valuation" onclick="toggleMobileMenu()" class="hover:text-gold-400 py-1.5 border-b border-white/5">Valuation</a>
+                <a href="#agents" onclick="toggleMobileMenu()" class="hover:text-gold-400 py-1.5 border-b border-white/5">Advisors</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-gold-400 py-1.5">Contact</a>
+                <button onclick="toggleMobileMenu(); openViewingModal();" class="w-full py-3 rounded-xl bg-gold-400 text-obsidian-950 font-semibold tracking-[0.15em] uppercase mt-2">
+                    Schedule Private Viewing
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. FULL-SCREEN HERO SECTION WITH ANIMATED BACKGROUND SLIDESHOW -->
+    <section id="hero" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden pt-28 pb-10 px-4 sm:px-8 lg:px-14">
+        
+        <!-- Animated Background Carousel Container -->
+        <div id="hero-slideshow" class="absolute inset-0 w-full h-full z-0">
+            <!-- Slide 1: 1000029660.jpg - Mediterranean Coastal Cliffside Villa -->
+            <div class="hero-slide active" data-index="0">
+                <img src="1000029660.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85'"
+                     alt="Villa Solis - Mediterranean Coastal Cliffside Estate" 
+                     class="hero-slide-img anim-1">
+            </div>
+
+            <!-- Slide 2: 1000029654.jpg - Ultra-modern dark marble double-height mansion -->
+            <div class="hero-slide" data-index="1">
+                <img src="1000029654.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=85'"
+                     alt="Palazzo Nero - Dark Marble Architectural Sanctuary" 
+                     class="hero-slide-img anim-2">
+            </div>
+
+            <!-- Slide 3: 1000029655.jpg - Contemporary twilight glass-walled villa -->
+            <div class="hero-slide" data-index="2">
+                <img src="1000029655.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85'"
+                     alt="Lumière Pavilion - Twilight Glass Villa with Crystal Chandelier" 
+                     class="hero-slide-img anim-3">
+            </div>
+
+            <!-- Cinematic Gradient Vignette Overlays for High Contrast Readability -->
+            <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950/75 via-obsidian-950/35 to-obsidian-950 z-10 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950/80 via-transparent to-obsidian-950/50 z-10 pointer-events-none"></div>
+        </div>
+
+        <!-- Top/Middle Hero Editorial Content -->
+        <div class="relative z-20 max-w-7xl mx-auto w-full my-auto pt-8 sm:pt-12">
+            <div class="max-w-3xl">
+                <!-- Dynamic Slide Caption Badge -->
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full glass-card border border-gold-400/30 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                    <span id="hero-slide-badge" class="text-[11px] uppercase tracking-[0.25em] text-gold-300 font-medium">
+                        Featured Flagship • Montecito & Amalfi Coastline
+                    </span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-white leading-[1.08] tracking-tight mb-6">
+                    Architecture That <br>
+                    <span class="italic text-gold-gradient">Transcends Time.</span>
+                </h1>
+
+                <!-- Dynamic Property Showcase Subtitle -->
+                <p id="hero-slide-desc" class="text-gray-200/90 text-base sm:text-lg font-light max-w-xl leading-relaxed mb-8">
+                    Discover curated coastal cliffside sanctuaries, dramatic obsidian-marble residences, and twilight glass pavilions reserved for the world's most discerning collectors.
+                </p>
+
+                <!-- Quick Hero CTA & Active Slide Showcase Link -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#properties" class="px-7 py-3.5 rounded-full bg-white text-obsidian-950 text-xs font-semibold uppercase tracking-[0.18em] hover:bg-gold-400 transition-colors">
+                        Explore Portfolio
+                    </a>
+                    <button id="hero-inspect-btn" onclick="openPropertyModal(1)" class="px-6 py-3.5 rounded-full glass-card border border-white/25 hover:border-gold-400 text-white text-xs uppercase tracking-[0.18em] flex items-center gap-3 transition-all group">
+                        <span id="hero-inspect-label">Inspect Villa Solis — $28.5M</span>
+                        <i class="fa-solid fa-arrow-right text-gold-400 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Hero Controls + Integrated Luxury Property Search Bar -->
+        <div class="relative z-20 max-w-7xl mx-auto w-full mt-10 space-y-6">
+            
+            <!-- Slideshow Controls Bar (Indicators, Caption Title, Prev/Next, Pause/Play) -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-1">
+                <!-- Slide Indicators with Animated Progress Bars -->
+                <div class="flex items-center gap-4">
+                    <button onclick="goToSlide(0)" class="slide-indicator group text-left" data-slide="0">
+                        <div class="text-[11px] uppercase tracking-[0.2em] text-white font-medium mb-1.5 transition-colors">01. Villa Solis</div>
+                        <div class="w-20 sm:w-28 h-0.5 bg-white/25 rounded-full overflow-hidden">
+                            <div class="indicator-bar h-full bg-gold-400 progress-active"></div>
+                        </div>
+                    </button>
+                    <button onclick="goToSlide(1)" class="slide-indicator group text-left" data-slide="1">
+                        <div class="text-[11px] uppercase tracking-[0.2em] text-gray-400 group-hover:text-white font-medium mb-1.5 transition-colors">02. Palazzo Nero</div>
+                        <div class="w-20 sm:w-28 h-0.5 bg-white/25 rounded-full overflow-hidden">
+                            <div class="indicator-bar h-full bg-gold-400 w-0"></div>
+                        </div>
+                    </button>
+                    <button onclick="goToSlide(2)" class="slide-indicator group text-left" data-slide="2">
+                        <div class="text-[11px] uppercase tracking-[0.2em] text-gray-400 group-hover:text-white font-medium mb-1.5 transition-colors">03. Lumière Villa</div>
+                        <div class="w-20 sm:w-28 h-0.5 bg-white/25 rounded-full overflow-hidden">
+                            <div class="indicator-bar h-full bg-gold-400 w-0"></div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Manual Prev/Next & Pause/Play Controls -->
+                <div class="flex items-center gap-2.5 self-start sm:self-auto">
+                    <button onclick="prevSlide()" aria-label="Previous Slide" class="w-10 h-10 rounded-full glass-card border border-white/20 hover:border-gold-400 flex items-center justify-center text-white hover:text-gold-400 transition-all">
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                    <button id="slideshow-toggle-btn" onclick="toggleSlideshowPlay()" aria-label="Pause or Play Slideshow" class="px-4 h-10 rounded-full glass-card border border-white/20 hover:border-gold-400 flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-gray-200 hover:text-gold-400 transition-all">
+                        <i id="slideshow-toggle-icon" class="fa-solid fa-pause text-[11px]"></i>
+                        <span id="slideshow-toggle-text">Pause</span>
+                    </button>
+                    <button onclick="nextSlide()" aria-label="Next Slide" class="w-10 h-10 rounded-full glass-card border border-white/20 hover:border-gold-400 flex items-center justify-center text-white hover:text-gold-400 transition-all">
+                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Integrated Luxury Property Search Bar -->
+            <div class="glass-search rounded-2xl sm:rounded-3xl p-4 sm:p-6">
+                <form id="hero-search-form" onsubmit="handleHeroSearch(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                    <!-- Location -->
+                    <div class="space-y-1.5">
+                        <label for="search-location" class="block text-[10px] uppercase tracking-[0.22em] text-gold-400 font-semibold">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i>Destination
+                        </label>
+                        <select id="search-location" class="w-full bg-obsidian-900/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400 transition-colors">
+                            <option value="all">All Global Enclaves</option>
+                            <option value="Montecito">Montecito, California</option>
+                            <option value="Beverly Hills">Beverly Hills, California</option>
+                            <option value="Lake Como">Lake Como, Italy</option>
+                            <option value="Monaco">Monte-Carlo, Monaco</option>
+                            <option value="New York">Manhattan, New York</option>
+                        </select>
+                    </div>
+
+                    <!-- Property Type -->
+                    <div class="space-y-1.5">
+                        <label for="search-type" class="block text-[10px] uppercase tracking-[0.22em] text-gold-400 font-semibold">
+                            <i class="fa-solid fa-building mr-1.5"></i>Architectural Style
+                        </label>
+                        <select id="search-type" class="w-full bg-obsidian-900/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400 transition-colors">
+                            <option value="all">All Estates</option>
+                            <option value="Coastal Villas">Coastal Villas</option>
+                            <option value="Modern Mansions">Modern Mansions</option>
+                            <option value="Penthouses">Sky Penthouses</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="space-y-1.5">
+                        <label for="search-price" class="block text-[10px] uppercase tracking-[0.22em] text-gold-400 font-semibold">
+                            <i class="fa-solid fa-gem mr-1.5"></i>Investment Range
+                        </label>
+                        <select id="search-price" class="w-full bg-obsidian-900/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400 transition-colors">
+                            <option value="all">Any Valuation ($10M – $65M+)</option>
+                            <option value="under25">Up to $25,000,000</option>
+                            <option value="25to40">$25,000,000 – $40,000,000</option>
+                            <option value="over40">$40,000,000+</option>
+                        </select>
+                    </div>
+
+                    <!-- Search Button -->
+                    <div>
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300 text-obsidian-950 font-semibold text-xs uppercase tracking-[0.2em] hover:shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Filter Residences</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FEATURED PROPERTIES SECTION -->
+    <section id="properties" class="py-24 px-4 sm:px-8 lg:px-14 bg-obsidian-950 relative">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.28em] text-gold-400 font-semibold block mb-3">Curated Portfolio</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal">Signature <span class="italic text-gold-300">Residences</span></h2>
+                </div>
+
+                <!-- Interactive Category Filters & Sorting -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div id="category-filters" class="flex flex-wrap gap-2">
+                        <button onclick="setCategoryFilter('all')" data-cat="all" class="cat-btn active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-gold-400 text-obsidian-950 transition-all">
+                            All Estates
+                        </button>
+                        <button onclick="setCategoryFilter('Coastal Villas')" data-cat="Coastal Villas" class="cat-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium glass-card text-gray-300 hover:text-white border border-white/10 transition-all">
+                            Coastal Villas
+                        </button>
+                        <button onclick="setCategoryFilter('Modern Mansions')" data-cat="Modern Mansions" class="cat-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium glass-card text-gray-300 hover:text-white border border-white/10 transition-all">
+                            Modern Mansions
+                        </button>
+                        <button onclick="setCategoryFilter('Penthouses')" data-cat="Penthouses" class="cat-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium glass-card text-gray-300 hover:text-white border border-white/10 transition-all">
+                            Penthouses
+                        </button>
+                    </div>
+
+                    <!-- Sort Dropdown -->
+                    <select id="sort-select" onchange="renderProperties()" class="bg-obsidian-850 border border-white/15 rounded-full px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-gray-200 focus:outline-none focus:border-gold-400">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="sqft-desc">Size: Largest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Active Filter Status Bar (Hidden unless filtered) -->
+            <div id="filter-status-bar" class="hidden mb-8 p-4 rounded-2xl glass-card border border-gold-400/25 flex flex-wrap items-center justify-between gap-4">
+                <p id="filter-status-text" class="text-sm text-gray-300"></p>
+                <button onclick="resetAllFilters()" class="text-xs uppercase tracking-[0.18em] text-gold-400 hover:text-gold-300 font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Filters
+                </button>
+            </div>
+
+            <!-- Properties Grid -->
+            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards dynamically injected via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ARCHITECTURAL PHILOSOPHY & ANIMATED STATS SECTION -->
+    <section id="philosophy" class="py-24 px-4 sm:px-8 lg:px-14 bg-obsidian-900 border-y border-white/5 relative overflow-hidden">
+        <!-- Subtle Ambient Gold Glow -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Left Editorial Column -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs uppercase tracking-[0.28em] text-gold-400 font-semibold block">Architectural Philosophy</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-white leading-tight font-normal">
+                        Where Rare Materiality Meets <span class="italic text-gold-300">Sovereign Privacy.</span>
+                    </h2>
+                    <p class="text-gray-300/90 leading-relaxed font-light text-base sm:text-lg">
+                        At Aurelia Estates, we represent properties that transcend conventional real estate—treating each residence as a collectible work of architectural art. From hand-carved Nero Marquina marble staircases to terracotta cliffside sanctuaries overlooking the Pacific, every listing undergoes rigorous provenance curation.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed font-light text-sm sm:text-base">
+                        Our private advisory division operates with absolute discretion across 24 international wealth capitals, offering off-market acquisitions, architectural advisory, and bespoke family-office structuring.
+                    </p>
+
+                    <div class="pt-4 grid grid-cols-2 gap-6 border-t border-white/10">
+                        <div>
+                            <h4 class="font-serif text-gold-400 text-lg mb-1">Off-Market Vault</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">65% of our transactions occur privately without public syndication.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-gold-400 text-lg mb-1">Bespoke Provenance</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">Direct collaboration with Pritzker-laureate architects and artisans.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Visual + Animated Stats Counters -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="relative rounded-3xl overflow-hidden border border-gold-400/20 shadow-2xl group">
+                        <img src="1000029654.jpg" 
+                             onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85'"
+                             alt="Nero Marquina Marble Double-Height Interior" 
+                             class="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-1000">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 block">Material Study No. 04</span>
+                                <span class="font-serif text-xl text-white">Cantilevered Obsidian & Warm LED Craft</span>
+                            </div>
+                            <button onclick="openPropertyModal(2)" class="w-11 h-11 rounded-full bg-gold-400 text-obsidian-950 flex items-center justify-center hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Animated Stats Grid -->
+                    <div id="stats-section" class="grid grid-cols-3 gap-4">
+                        <div class="glass-card rounded-2xl p-5 sm:p-6 text-center border border-gold-400/15">
+                            <div class="font-serif text-2xl sm:text-4xl text-gold-gradient font-semibold mb-1">
+                                $<span class="stat-counter" data-target="4.2" data-decimals="1">0.0</span>B+
+                            </div>
+                            <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gray-400">Closed Volume</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 sm:p-6 text-center border border-gold-400/15">
+                            <div class="font-serif text-2xl sm:text-4xl text-gold-gradient font-semibold mb-1">
+                                <span class="stat-counter" data-target="180" data-decimals="0">0</span>+
+                            </div>
+                            <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gray-400">Exclusive Estates</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 sm:p-6 text-center border border-gold-400/15">
+                            <div class="font-serif text-2xl sm:text-4xl text-gold-gradient font-semibold mb-1">
+                                <span class="stat-counter" data-target="24" data-decimals="0">0</span>
+                            </div>
+                            <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gray-400">Global Markets</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PRIVATE VALUATION & SENIOR ADVISORS SECTION -->
+    <section id="valuation" class="py-24 px-4 sm:px-8 lg:px-14 bg-obsidian-950">
+        <div class="max-w-7xl mx-auto">
+            <!-- Senior Advisors Showcase -->
+            <div id="agents" class="mb-24">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-xs uppercase tracking-[0.28em] text-gold-400 font-semibold block mb-3">Private Client Partners</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl text-white font-normal mb-4">Global <span class="italic text-gold-300">Advisors</span></h2>
+                    <p class="text-gray-400 text-sm sm:text-base font-light">Dedicated managing partners offering white-glove representation across North America, the Mediterranean, and European financial hubs.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Advisor 1 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-400/40 transition-all group">
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" 
+                                 onerror="this.src='https://placehold.co/150x150/181A20/D4AF37?text=EV'"
+                                 alt="Elena Vance" class="w-16 h-16 rounded-full object-cover border-2 border-gold-400/50">
+                            <div>
+                                <h3 class="font-serif text-xl text-white">Elena Vance</h3>
+                                <p class="text-xs uppercase tracking-[0.16em] text-gold-400">Managing Partner • California</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-5">Specializing in coastal architectural compounds across Montecito, Malibu, and Beverly Hills with $1.6B in career sales.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                            <span class="text-gray-400">DRE #01948210</span>
+                            <button onclick="openViewingModal('Elena Vance')" class="text-gold-400 hover:text-gold-300 uppercase tracking-[0.16em] font-semibold">
+                                Request Consult <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advisor 2 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-400/40 transition-all group">
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=300&q=80" 
+                                 onerror="this.src='https://placehold.co/150x150/181A20/D4AF37?text=JM'"
+                                 alt="Julian Mercer" class="w-16 h-16 rounded-full object-cover border-2 border-gold-400/50">
+                            <div>
+                                <h3 class="font-serif text-xl text-white">Julian Mercer</h3>
+                                <p class="text-xs uppercase tracking-[0.16em] text-gold-400">Director • European Estates</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-5">Advising royal families and international principals on historic Lake Como villas, Monaco penthouses, and Swiss chalets.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                            <span class="text-gray-400">Geneva & Milan</span>
+                            <button onclick="openViewingModal('Julian Mercer')" class="text-gold-400 hover:text-gold-300 uppercase tracking-[0.16em] font-semibold">
+                                Request Consult <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Advisor 3 -->
+                    <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-400/40 transition-all group">
+                        <div class="flex items-center gap-4 mb-5">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" 
+                                 onerror="this.src='https://placehold.co/150x150/181A20/D4AF37?text=SL'"
+                                 alt="Sophia Laurent" class="w-16 h-16 rounded-full object-cover border-2 border-gold-400/50">
+                            <div>
+                                <h3 class="font-serif text-xl text-white">Sophia Laurent</h3>
+                                <p class="text-xs uppercase tracking-[0.16em] text-gold-400">Head of New Development</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm font-light leading-relaxed mb-5">Curating ultra-prime penthouses and trophy glass residences in Manhattan, Miami Beach, and London's Mayfair.</p>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs">
+                            <span class="text-gray-400">New York & London</span>
+                            <button onclick="openViewingModal('Sophia Laurent')" class="text-gold-400 hover:text-gold-300 uppercase tracking-[0.16em] font-semibold">
+                                Request Consult <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Private Concierge & Estate Valuation Form -->
+            <div id="contact" class="glass-card rounded-3xl p-8 sm:p-12 lg:p-16 border border-gold-400/25 relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-xs uppercase tracking-[0.28em] text-gold-400 font-semibold block">Private Concierge</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-white font-normal leading-tight">
+                            Confidential Estate <span class="italic text-gold-300">Valuation & Tour</span>
+                        </h2>
+                        <p class="text-gray-300/85 text-sm sm:text-base font-light leading-relaxed">
+                            Whether acquiring a generational coastal sanctuary or positioning an architectural residence for discrete global placement, our senior partners respond within two hours.
+                        </p>
+
+                        <div class="space-y-4 pt-2 text-sm text-gray-300">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-400">
+                                    <i class="fa-solid fa-phone text-xs"></i>
+                                </div>
+                                <span>+1 (310) 555-0194 • Private Desk</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-400">
+                                    <i class="fa-solid fa-envelope text-xs"></i>
+                                </div>
+                                <span>concierge@aureliaestates.com</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-gold-400/10 border border-gold-400/30 flex items-center justify-center text-gold-400">
+                                    <i class="fa-solid fa-building-columns text-xs"></i>
+                                </div>
+                                <span>9601 Wilshire Blvd, Beverly Hills, CA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="concierge-form" onsubmit="handleConciergeSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Full Name *</label>
+                                <input type="text" required placeholder="Alexander Sterling" class="w-full bg-obsidian-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Private Email *</label>
+                                <input type="email" required placeholder="a.sterling@privateoffice.com" class="w-full bg-obsidian-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Inquiry Objective</label>
+                                <select class="w-full bg-obsidian-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                                    <option>Schedule Private Property Viewing</option>
+                                    <option>Request Confidential Estate Valuation</option>
+                                    <option>Off-Market Acquisition Mandate</option>
+                                    <option>Helicopter / Yacht Transfer Viewing</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Preferred Date</label>
+                                <input type="date" class="w-full bg-obsidian-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] uppercase tracking-[0.2em] text-gray-400 mb-2">Bespoke Requirements</label>
+                                <textarea rows="3" placeholder="Specify preferred residence, NDA requirements, or architectural preferences..." class="w-full bg-obsidian-950/90 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400"></textarea>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300 text-obsidian-950 font-semibold text-xs uppercase tracking-[0.22em] hover:shadow-[0_0_30px_rgba(212,175,55,0.45)] transition-all">
+                                    Submit Confidential Dossier
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-950 border-t border-white/10 py-14 px-4 sm:px-8 lg:px-14 text-xs text-gray-400">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full border border-gold-400/50 flex items-center justify-center">
+                    <span class="font-serif text-gold-400 text-base font-semibold">A</span>
+                </div>
+                <span class="font-serif text-base tracking-[0.22em] text-white">AURELIA ESTATES</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 uppercase tracking-[0.16em] text-[11px]">
+                <a href="#properties" class="hover:text-gold-400 transition-colors">Portfolio</a>
+                <a href="#philosophy" class="hover:text-gold-400 transition-colors">Philosophy</a>
+                <a href="#agents" class="hover:text-gold-400 transition-colors">Advisors</a>
+                <a href="#contact" class="hover:text-gold-400 transition-colors">Private Office</a>
+            </div>
+            <p class="text-[11px] text-gray-500">© 2026 Aurelia Estates International. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- PROPERTY DETAILS MODAL (Gallery, Specs, Floorplan Highlights, Mortgage Calculator, Inquiry) -->
+    <div id="property-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian-950/90 backdrop-blur-xl overflow-y-auto">
+        <div class="relative w-full max-w-5xl bg-obsidian-900 border border-gold-400/30 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <!-- Modal Top Bar -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-obsidian-950/70">
+                <div>
+                    <span id="modal-prop-category" class="text-[10px] uppercase tracking-[0.24em] text-gold-400 font-semibold">Coastal Villa</span>
+                    <h3 id="modal-prop-title" class="font-serif text-xl sm:text-2xl text-white">Villa Solis</h3>
+                </div>
+                <button onclick="closePropertyModal()" class="w-10 h-10 rounded-full glass-card border border-white/15 hover:border-gold-400 text-gray-300 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Scrollable Content -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-8">
+                <!-- Gallery Showcase -->
+                <div class="space-y-3">
+                    <div class="relative rounded-2xl overflow-hidden h-64 sm:h-96 bg-obsidian-950 border border-white/10">
+                        <img id="modal-main-img" src="" alt="Property View" class="w-full h-full object-cover transition-all duration-500">
+                        <div class="absolute bottom-4 left-4 px-4 py-1.5 rounded-full glass-card text-xs text-white border border-white/15">
+                            <i class="fa-solid fa-location-dot text-gold-400 mr-1.5"></i>
+                            <span id="modal-prop-location">Montecito, California</span>
+                        </div>
+                        <div class="absolute bottom-4 right-4 px-4 py-1.5 rounded-full bg-gold-400 text-obsidian-950 font-bold text-sm">
+                            <span id="modal-prop-price">$28,500,000</span>
+                        </div>
+                    </div>
+                    <!-- Thumbnail Strip -->
+                    <div id="modal-thumbnails" class="flex gap-3 overflow-x-auto pb-1">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Key Architectural Specs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-2xl p-4 text-center">
+                        <i class="fa-solid fa-bed text-gold-400 mb-1.5"></i>
+                        <div id="modal-beds" class="text-lg font-semibold text-white">6 Bedrooms</div>
+                        <div class="text-[10px] uppercase tracking-widest text-gray-400">Primary & Guest Suites</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 text-center">
+                        <i class="fa-solid fa-bath text-gold-400 mb-1.5"></i>
+                        <div id="modal-baths" class="text-lg font-semibold text-white">8 Baths</div>
+                        <div class="text-[10px] uppercase tracking-widest text-gray-400">Spa & Marble Ensuites</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 text-center">
+                        <i class="fa-solid fa-ruler-combined text-gold-400 mb-1.5"></i>
+                        <div id="modal-sqft" class="text-lg font-semibold text-white">11,400 Sq Ft</div>
+                        <div class="text-[10px] uppercase tracking-widest text-gray-400">Interior Living Area</div>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 text-center">
+                        <i class="fa-solid fa-compass text-gold-400 mb-1.5"></i>
+                        <div id="modal-year" class="text-lg font-semibold text-white">2025</div>
+                        <div class="text-[10px] uppercase tracking-widest text-gray-400">Architectural Completion</div>
+                    </div>
+                </div>
+
+                <!-- Description & Floorplan Highlights -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <div class="lg:col-span-7 space-y-5">
+                        <h4 class="font-serif text-2xl text-white">Architectural Narrative</h4>
+                        <p id="modal-desc" class="text-gray-300 text-sm sm:text-base font-light leading-relaxed"></p>
+                        
+                        <div class="pt-2">
+                            <h5 class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold mb-3">Floorplan & Estate Highlights</h5>
+                            <ul id="modal-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-gray-300">
+                                <!-- Dynamically populated -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Luxury Mortgage / Financing Estimator -->
+                    <div class="lg:col-span-5 glass-card rounded-2xl p-6 border border-gold-400/20 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-serif text-xl text-white">Private Financing Estimator</h4>
+                            <i class="fa-solid fa-calculator text-gold-400"></i>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between text-xs text-gray-400 mb-1">
+                                <span>Down Payment (<span id="calc-down-pct">30</span>%)</span>
+                                <span id="calc-down-amt" class="text-white font-medium">$8,550,000</span>
+                            </div>
+                            <input type="range" id="calc-down-slider" min="20" max="80" step="5" value="30" oninput="updateMortgageCalc()" class="w-full accent-gold-400 cursor-pointer">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Interest Rate (%)</label>
+                                <input type="number" id="calc-rate" value="5.75" step="0.1" min="1" max="15" oninput="updateMortgageCalc()" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2 text-sm text-white">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-wider text-gray-400 mb-1">Term (Years)</label>
+                                <select id="calc-term" onchange="updateMortgageCalc()" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-3 py-2 text-sm text-white">
+                                    <option value="30">30 Years Fixed</option>
+                                    <option value="15">15 Years Fixed</option>
+                                    <option value="10">10 Years Interest-Only</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-obsidian-950/90 border border-gold-400/25 text-center">
+                            <span class="text-[10px] uppercase tracking-[0.2em] text-gray-400 block">Estimated Monthly Carrying Cost</span>
+                            <span id="calc-monthly" class="font-serif text-2xl sm:text-3xl text-gold-400 font-semibold mt-1 block">$116,520 / mo</span>
+                        </div>
+
+                        <button onclick="inquireCurrentProperty()" class="w-full py-3.5 rounded-xl bg-gold-400 text-obsidian-950 font-semibold text-xs uppercase tracking-[0.18em] hover:bg-gold-300 transition-colors">
+                            Request Private Dossier & Viewing
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCHEDULE PRIVATE VIEWING MODAL -->
+    <div id="viewing-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian-950/90 backdrop-blur-xl">
+        <div class="relative w-full max-w-lg bg-obsidian-900 border border-gold-400/35 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <button onclick="closeViewingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full glass-card border border-white/15 text-gray-300 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-gold-400 font-semibold block mb-2">Private Office Access</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-white mb-2">Schedule Private Viewing</h3>
+            <p class="text-xs sm:text-sm text-gray-400 font-light mb-6">Arrange an exclusive, NDA-protected walkthrough in person or via live private cinematic stream.</p>
+
+            <form onsubmit="handleViewingModalSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-[10px] uppercase tracking-[0.18em] text-gray-400 mb-1.5">Residence of Interest</label>
+                    <select id="viewing-property-select" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.18em] text-gray-400 mb-1.5">Your Name *</label>
+                        <input type="text" required placeholder="Victoria Kensington" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-[0.18em] text-gray-400 mb-1.5">Direct Telephone *</label>
+                        <input type="tel" required placeholder="+1 (310) 000-0000" class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase tracking-[0.18em] text-gray-400 mb-1.5">Preferred Viewing Format</label>
+                    <select class="w-full bg-obsidian-950 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                        <option>In-Person Private Estate Tour</option>
+                        <option>Private Aviation / Helipad Arrival</option>
+                        <option>Live Architect-Led Virtual Walkthrough</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-300 text-obsidian-950 font-semibold text-xs uppercase tracking-[0.2em] mt-2 hover:shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-all">
+                    Confirm Private Appointment
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // ==========================================
+        // 1. PROPERTY DATA REPOSITORY (Including the 3 Uploaded Photos)
+        // ==========================================
+        const properties = [
+            {
+                id: 1,
+                title: "Villa Solis Cliffside Sanctuary",
+                location: "Montecito, California",
+                enclave: "Montecito",
+                category: "Coastal Villas",
+                price: 28500000,
+                priceFormatted: "$28,500,000",
+                beds: 6,
+                baths: 8,
+                sqft: 11400,
+                year: 2024,
+                featured: true,
+                badge: "Flagship Coastal Estate",
+                image: "1000029660.jpg",
+                fallbackImage: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85",
+                gallery: [
+                    "1000029660.jpg",
+                    "1000029655.jpg",
+                    "1000029654.jpg"
+                ],
+                description: "Perched dramatically above the Pacific coastline, Villa Solis pairs timeless Mediterranean limestone and terracotta craftsmanship with an infinity-edge horizon plunge pool. Sun-drenched loggias, hand-troweled plaster walls, and unobstructed sunset ocean vistas create an effortless indoor-outdoor coastal compound.",
+                highlights: [
+                    "Zero-Edge Oceanfront Plunge Pool & Spa",
+                    "Hand-Carved Limestone Terraces & Fire Lounge",
+                    "1,800-Bottle Subterranean Wine Cellar",
+                    "Private Coastal Trail & Gated Motor Court",
+                    "Primary Suite with Dual Ocean-View Balconies",
+                    "Outdoor Al Fresco Chef's Loggia"
+                ]
+            },
+            {
+                id: 2,
+                title: "Palazzo Nero Obsidian Residence",
+                location: "Beverly Hills, California",
+                enclave: "Beverly Hills",
+                category: "Modern Mansions",
+                price: 44000000,
+                priceFormatted: "$44,000,000",
+                beds: 7,
+                baths: 11,
+                sqft: 16800,
+                year: 2025,
+                featured: true,
+                badge: "Architectural Trophy",
+                image: "1000029654.jpg",
+                fallbackImage: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85",
+                gallery: [
+                    "1000029654.jpg",
+                    "1000029655.jpg",
+                    "1000029660.jpg"
+                ],
+                description: "An ultra-modern nocturnal masterpiece defined by book-matched Nero Marquina black marble slabs, soaring double-height ceilings, and an architectural floating staircase illuminated with warm linear gold LEDs. Designed for grand entertaining and museum-grade art collections.",
+                highlights: [
+                    "Double-Height Book-Matched Black Marble Atrium",
+                    "Cantilevered Floating Staircase with Warm Cove Lighting",
+                    "Subterranean 10-Car Auto Gallery & Turntable",
+                    "Bespoke Wellness Spa, Hammam & Cold Plunge",
+                    "Acoustically Isolated Dolby Atmos Screening Room",
+                    "Smart Biometric Security & Staff Quarters"
+                ]
+            },
+            {
+                id: 3,
+                title: "Lumière Twilight Glass Pavilion",
+                location: "Lake Como, Italy",
+                enclave: "Lake Como",
+                category: "Coastal Villas",
+                price: 36500000,
+                priceFormatted: "$36,500,000",
+                beds: 6,
+                baths: 9,
+                sqft: 13200,
+                year: 2025,
+                featured: true,
+                badge: "Waterfront Glass Villa",
+                image: "1000029655.jpg",
+                fallbackImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
+                gallery: [
+                    "1000029655.jpg",
+                    "1000029654.jpg",
+                    "1000029660.jpg"
+                ],
+                description: "Set above the serene twilight waters of Lake Como, this contemporary glass-walled villa anchors its 24-foot double-height salon with a cascading crystal chandelier and fluted dark walnut paneling. Retractable motorized glass walls dissolve the boundary between the formal lounge and the cantilevered infinity pool.",
+                highlights: [
+                    "24-Foot Cascading Bespoke Crystal Chandelier",
+                    "Motorized Floor-to-Ceiling Acoustic Glass Walls",
+                    "Cantilevered Infinity Pool Overlooking Twilight Hills",
+                    "Fluted Smoked Walnut Architectural Millwork",
+                    "Private Deep-Water Riva Boat Slip & Pier",
+                    "Geothermal Climate & Lutron HomeWorks System"
+                ]
+            },
+            {
+                id: 4,
+                title: "One Monte-Carlo Sky Penthouse",
+                location: "Monte-Carlo, Monaco",
+                enclave: "Monaco",
+                category: "Penthouses",
+                price: 58000000,
+                priceFormatted: "$58,000,000",
+                beds: 5,
+                baths: 7,
+                sqft: 9850,
+                year: 2024,
+                featured: false,
+                badge: "Triplex Crown Penthouse",
+                image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=85",
+                fallbackImage: "https://placehold.co/800x600/121318/D4AF37?text=Monte+Carlo+Penthouse",
+                gallery: [
+                    "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=85",
+                    "1000029654.jpg",
+                    "1000029655.jpg"
+                ],
+                description: "Commanding 360-degree panoramas over Port Hercule, the Casino Square, and the Mediterranean Sea, this triplex sky penthouse includes a private rooftop lap pool, travertine sun deck, and direct private elevator access.",
+                highlights: [
+                    "360° Mediterranean & Grand Prix Circuit Views",
+                    "Private Rooftop Heated Lap Pool & Summer Kitchen",
+                    "Direct High-Speed Keyed Elevator Foyer",
+                    "24/7 Hôtel de Paris Concierge & Valet Services",
+                    "Custom Gaggenau & Poliform Show Kitchen",
+                    "Bullet-Resistant Panoramic Glazing"
+                ]
+            },
+            {
+                id: 5,
+                title: "The Aurelia Crown Triplex",
+                location: "Manhattan, New York",
+                enclave: "New York",
+                category: "Penthouses",
+                price: 49500000,
+                priceFormatted: "$49,500,000",
+                beds: 5,
+                baths: 6,
+                sqft: 8900,
+                year: 2025,
+                featured: false,
+                badge: "Billionaires' Row",
+                image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85",
+                fallbackImage: "https://placehold.co/800x600/121318/D4AF37?text=Manhattan+Triplex",
+                gallery: [
+                    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85",
+                    "1000029655.jpg",
+                    "1000029654.jpg"
+                ],
+                description: "Suspended 1,100 feet above Central Park, this full-floor sky residence pairs bronze-framed curtain walls with herringbone smoked oak floors, a private library, and a 1,400-square-foot planted loggia.",
+                highlights: [
+                    "Unobstructed Symmetry Over Central Park",
+                    "14-Foot Ceiling Heights with Motorized Shading",
+                    "Private Loggia Terrace 1,100 Feet Above Manhattan",
+                    "Club-Level Private Dining & Wine Vault Access",
+                    "Primary Wing with Dual Dressing Salons",
+                    "Hospital-Grade HEPA Air & Water Filtration"
+                ]
+            },
+            {
+                id: 6,
+                title: "Villa Belvedere Ridge Estate",
+                location: "Beverly Hills, California",
+                enclave: "Beverly Hills",
+                category: "Modern Mansions",
+                price: 23900000,
+                priceFormatted: "$23,900,000",
+                beds: 6,
+                baths: 8,
+                sqft: 10600,
+                year: 2024,
+                featured: false,
+                badge: "Promontory Views",
+                image: "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1400&q=85",
+                fallbackImage: "https://placehold.co/800x600/121318/D4AF37?text=Belvedere+Estate",
+                gallery: [
+                    "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1400&q=85",
+                    "1000029660.jpg",
+                    "1000029654.jpg"
+                ],
+                description: "Tucked behind double gates in Trousdale Estates, this warm organic modern compound blends travertine monoliths, teak soffits, and a 75-foot zero-edge pool framing downtown Los Angeles to the ocean.",
+                highlights: [
+                    "Jetliner Views from Downtown LA to Catalina Island",
+                    "75-Foot Zero-Edge Pool & Sunken Fire Lounge",
+                    "Detached Guest Pavilion with Private Entrance",
+                    "Roman Travertine & Warm Teak Architectural Palette",
+                    "Outdoor Teppanyaki Pavilion & Pizza Oven",
+                    "4-Car Glass-Enclosed Collector Garage"
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. HERO KEN BURNS SLIDESHOW ENGINE
+        // ==========================================
+        const heroSlideData = [
+            {
+                badge: "Featured Flagship • Montecito Coastline",
+                desc: "Villa Solis — A Mediterranean cliffside sanctuary crafted in warm limestone and terracotta, featuring an oceanfront infinity plunge pool at golden hour.",
+                inspectLabel: "Inspect Villa Solis — $28.5M",
+                propertyId: 1
+            },
+            {
+                badge: "Architectural Trophy • Beverly Hills",
+                desc: "Palazzo Nero — Dramatic double-height living salon clad in book-matched black marble with a cantilevered staircase and warm architectural cove lighting.",
+                inspectLabel: "Inspect Palazzo Nero — $44.0M",
+                propertyId: 2
+            },
+            {
+                badge: "Twilight Waterfront • Lake Como",
+                desc: "Lumière Pavilion — Contemporary glass-walled sanctuary illuminated by a cascading crystal chandelier, dark walnut paneling, and cantilevered infinity pool.",
+                inspectLabel: "Inspect Lumière Villa — $36.5M",
+                propertyId: 3
+            }
+        ];
+
+        let currentSlide = 0;
+        let isPlaying = true;
+        let slideInterval = null;
+        const SLIDE_DURATION = 8000; // 8 seconds per slide
+
+        function updateHeroSlideUI(index) {
+            const slides = document.querySelectorAll('.hero-slide');
+            const indicators = document.querySelectorAll('.slide-indicator');
+
+            slides.forEach((slide, i) => {
+                const img = slide.querySelector('.hero-slide-img');
+                if (i === index) {
+                    slide.classList.add('active');
+                    // Restart Ken Burns CSS animation cleanly
+                    if (img) {
+                        const animClass = `anim-${(i % 3) + 1}`;
+                        img.classList.remove(animClass);
+                        void img.offsetWidth; // trigger reflow
+                        img.classList.add(animClass);
+                    }
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            // Update indicators & progress bar
+            indicators.forEach((ind, i) => {
+                const titleEl = ind.querySelector('div:first-child');
+                const barEl = ind.querySelector('.indicator-bar');
+                barEl.classList.remove('progress-active');
+                barEl.style.width = '0%';
+
+                if (i === index) {
+                    titleEl.classList.remove('text-gray-400');
+                    titleEl.classList.add('text-white');
+                    void barEl.offsetWidth;
+                    barEl.classList.add('progress-active');
+                } else {
+                    titleEl.classList.remove('text-white');
+                    titleEl.classList.add('text-gray-400');
+                }
+            });
+
+            // Update Hero Text Content smoothly
+            const data = heroSlideData[index];
+            document.getElementById('hero-slide-badge').textContent = data.badge;
+            document.getElementById('hero-slide-desc').textContent = data.desc;
+            document.getElementById('hero-inspect-label').textContent = data.inspectLabel;
+            document.getElementById('hero-inspect-btn').setAttribute('onclick', `openPropertyModal(${data.propertyId})`);
+        }
+
+        function goToSlide(index) {
+            currentSlide = (index + heroSlideData.length) % heroSlideData.length;
+            updateHeroSlideUI(currentSlide);
+            if (isPlaying) {
+                restartSlideTimer();
+            }
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+
+        function restartSlideTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => {
+                if (isPlaying) {
+                    nextSlide();
+                }
+            }, SLIDE_DURATION);
+        }
+
+        function toggleSlideshowPlay() {
+            isPlaying = !isPlaying;
+            const heroSection = document.getElementById('hero');
+            const icon = document.getElementById('slideshow-toggle-icon');
+            const text = document.getElementById('slideshow-toggle-text');
+
+            if (isPlaying) {
+                heroSection.classList.remove('paused-anim');
+                icon.className = 'fa-solid fa-pause text-[11px]';
+                text.textContent = 'Pause';
+                restartSlideTimer();
+            } else {
+                heroSection.classList.add('paused-anim');
+                icon.className = 'fa-solid fa-play text-[11px]';
+                text.textContent = 'Play';
+                clearInterval(slideInterval);
+            }
+        }
+
+        // ==========================================
+        // 3. FILTERING, SORTING & FAVORITES STATE
+        // ==========================================
+        let activeCategory = 'all';
+        let activeLocation = 'all';
+        let activePriceRange = 'all';
+        let showOnlyFavorites = false;
+        let favorites = new Set();
+        let activeModalProperty = null;
+
+        function toggleFavorite(id, event) {
+            if (event) event.stopPropagation();
+            if (favorites.has(id)) {
+                favorites.delete(id);
+                showToast('Removed residence from your private portfolio.');
+            } else {
+                favorites.add(id);
+                showToast('Saved residence to your private portfolio.');
+            }
+            updateFavoritesBadge();
+            renderProperties();
+        }
+
+        function updateFavoritesBadge() {
+            const countEl = document.getElementById('fav-count');
+            const btnEl = document.getElementById('nav-fav-btn');
+            countEl.textContent = favorites.size;
+            if (favorites.size > 0) {
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+            if (showOnlyFavorites) {
+                btnEl.classList.add('border-gold-400', 'text-gold-400');
+            } else {
+                btnEl.classList.remove('border-gold-400', 'text-gold-400');
+            }
+        }
+
+        function toggleFavoritesFilter() {
+            showOnlyFavorites = !showOnlyFavorites;
+            updateFavoritesBadge();
+            renderProperties();
+            document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setCategoryFilter(cat) {
+            activeCategory = cat;
+            showOnlyFavorites = false;
+            updateFavoritesBadge();
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-gold-400 text-obsidian-950 transition-all';
+                } else {
+                    btn.className = 'cat-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium glass-card text-gray-300 hover:text-white border border-white/10 transition-all';
+                }
+            });
+
+            renderProperties();
+        }
+
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            activeLocation = document.getElementById('search-location').value;
+            const typeVal = document.getElementById('search-type').value;
+            activePriceRange = document.getElementById('search-price').value;
+            
+            setCategoryFilter(typeVal);
+            document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+            showToast('Portfolio filtered to match your acquisition criteria.');
+        }
+
+        function resetAllFilters() {
+            activeCategory = 'all';
+            activeLocation = 'all';
+            activePriceRange = 'all';
+            showOnlyFavorites = false;
+            document.getElementById('search-location').value = 'all';
+            document.getElementById('search-type').value = 'all';
+            document.getElementById('search-price').value = 'all';
+            document.getElementById('sort-select').value = 'featured';
+            updateFavoritesBadge();
+            setCategoryFilter('all');
+        }
+
+        function renderProperties() {
+            const grid = document.getElementById('properties-grid');
+            const sortBy = document.getElementById('sort-select').value;
+            const statusBar = document.getElementById('filter-status-bar');
+            const statusText = document.getElementById('filter-status-text');
+
+            let filtered = properties.filter(p => {
+                if (showOnlyFavorites && !favorites.has(p.id)) return false;
+                if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+                if (activeLocation !== 'all' && p.enclave !== activeLocation) return false;
+                if (activePriceRange === 'under25' && p.price > 25000000) return false;
+                if (activePriceRange === '25to40' && (p.price < 25000000 || p.price > 40000000)) return false;
+                if (activePriceRange === 'over40' && p.price < 40000000) return false;
+                return true;
+            });
+
+            // Sorting
+            if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            else if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'sqft-desc') filtered.sort((a, b) => b.sqft - a.sqft);
+
+            // Show/Hide filter status bar
+            const isFiltered = showOnlyFavorites || activeCategory !== 'all' || activeLocation !== 'all' || activePriceRange !== 'all';
+            if (isFiltered) {
+                statusBar.classList.remove('hidden');
+                statusText.textContent = `Displaying ${filtered.length} curated ${filtered.length === 1 ? 'residence' : 'residences'}${showOnlyFavorites ? ' in your saved portfolio' : ''}.`;
+            } else {
+                statusBar.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-3xl p-12 text-center border border-white/10">
+                        <i class="fa-regular fa-compass text-4xl text-gold-400 mb-4"></i>
+                        <h3 class="font-serif text-2xl text-white mb-2">No Residences Match Current Criteria</h3>
+                        <p class="text-gray-400 text-sm max-w-md mx-auto mb-6">Adjust your investment parameters or inquire directly with our private office for off-market mandates.</p>
+                        <button onclick="resetAllFilters()" class="px-6 py-3 rounded-full bg-gold-400 text-obsidian-950 text-xs font-semibold uppercase tracking-[0.18em]">
+                            View All Estates
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(prop => {
+                const isFav = favorites.has(prop.id);
+                return `
+                    <article onclick="openPropertyModal(${prop.id})" class="glass-card rounded-3xl overflow-hidden border border-white/10 hover:border-gold-400/50 transition-all duration-500 group cursor-pointer flex flex-col justify-between">
+                        <div>
+                            <!-- Property Image -->
+                            <div class="relative h-72 overflow-hidden bg-obsidian-900">
+                                <img src="${prop.image}" 
+                                     onerror="this.src='${prop.fallbackImage}'"
+                                     alt="${prop.title}" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/30"></div>
+                                
+                                <!-- Top Badges & Heart Button -->
+                                <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                                    <span class="px-3.5 py-1 rounded-full bg-obsidian-950/80 backdrop-blur-md border border-gold-400/30 text-[10px] uppercase tracking-[0.18em] text-gold-300 font-medium">
+                                        ${prop.badge}
+                                    </span>
+                                    <button onclick="toggleFavorite(${prop.id}, event)" aria-label="Save to favorites" class="w-9 h-9 rounded-full bg-obsidian-950/75 backdrop-blur-md border border-white/15 hover:border-gold-400 flex items-center justify-center transition-colors">
+                                        <i class="${isFav ? 'fa-solid text-gold-400' : 'fa-regular text-white'} fa-heart text-sm"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Bottom Price Overlay -->
+                                <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between">
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-[0.18em] text-gray-300 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-location-dot text-gold-400 text-[10px]"></i> ${prop.location}
+                                        </p>
+                                        <h3 class="font-serif text-xl sm:text-2xl text-white mt-0.5 group-hover:text-gold-300 transition-colors">${prop.title}</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Specs Row -->
+                            <div class="p-6">
+                                <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                                    <span class="font-serif text-2xl text-gold-400 font-semibold">${prop.priceFormatted}</span>
+                                    <span class="text-[11px] uppercase tracking-[0.16em] text-gray-400">${prop.category}</span>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-2 text-xs text-gray-300 mb-6">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-bed text-gold-400/80"></i>
+                                        <span>${prop.beds} Beds</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-bath text-gold-400/80"></i>
+                                        <span>${prop.baths} Baths</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i class="fa-solid fa-vector-square text-gold-400/80"></i>
+                                        <span>${prop.sqft.toLocaleString()} Sq Ft</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6">
+                            <button class="w-full py-3 rounded-xl border border-gold-400/35 group-hover:bg-gold-400 group-hover:text-obsidian-950 text-gold-300 text-xs uppercase tracking-[0.18em] font-semibold transition-all flex items-center justify-center gap-2">
+                                <span>View Residence Dossier</span>
+                                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 4. PROPERTY DETAILS MODAL & MORTGAGE CALCULATOR
+        // ==========================================
+        function openPropertyModal(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+            activeModalProperty = prop;
+
+            document.getElementById('modal-prop-category').textContent = `${prop.category} • ${prop.badge}`;
+            document.getElementById('modal-prop-title').textContent = prop.title;
+            document.getElementById('modal-prop-location').textContent = prop.location;
+            document.getElementById('modal-prop-price').textContent = prop.priceFormatted;
+            document.getElementById('modal-beds').textContent = `${prop.beds} Bedrooms`;
+            document.getElementById('modal-baths').textContent = `${prop.baths} Baths`;
+            document.getElementById('modal-sqft').textContent = `${prop.sqft.toLocaleString()} Sq Ft`;
+            document.getElementById('modal-year').textContent = prop.year;
+            document.getElementById('modal-desc').textContent = prop.description;
+
+            // Main image & gallery thumbnails
+            const mainImg = document.getElementById('modal-main-img');
+            mainImg.src = prop.image;
+            mainImg.onerror = () => { mainImg.src = prop.fallbackImage; };
+
+            const thumbContainer = document.getElementById('modal-thumbnails');
+            thumbContainer.innerHTML = prop.gallery.map((imgSrc, idx) => `
+                <button onclick="switchModalImage('${imgSrc}', '${prop.fallbackImage}')" class="relative w-24 h-16 rounded-xl overflow-hidden border border-white/20 hover:border-gold-400 flex-shrink-0 transition-all">
+                    <img src="${imgSrc}" onerror="this.src='${prop.fallbackImage}'" alt="Gallery ${idx + 1}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+
+            // Highlights
+            const highlightsEl = document.getElementById('modal-highlights');
+            highlightsEl.innerHTML = prop.highlights.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-check text-gold-400 text-xs mt-1"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            updateMortgageCalc();
+
+            const modal = document.getElementById('property-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function switchModalImage(src, fallback) {
+            const mainImg = document.getElementById('modal-main-img');
+            mainImg.src = src;
+            mainImg.onerror = () => { mainImg.src = fallback; };
+        }
+
+        function closePropertyModal() {
+            const modal = document.getElementById('property-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function updateMortgageCalc() {
+            if (!activeModalProperty) return;
+            const price = activeModalProperty.price;
+            const downPct = parseFloat(document.getElementById('calc-down-slider').value);
+            const rate = parseFloat(document.getElementById('calc-rate').value) || 5.75;
+            const termYears = parseInt(document.getElementById('calc-term').value, 10);
+
+            const downAmt = price * (downPct / 100);
+            const loanPrincipal = price - downAmt;
+            const monthlyRate = (rate / 100) / 12;
+            const totalPayments = termYears * 12;
+
+            let monthlyPayment = 0;
+            if (termYears === 10) {
+                // Interest-only structure
+                monthlyPayment = loanPrincipal * monthlyRate;
+            } else if (monthlyRate > 0) {
+                monthlyPayment = (loanPrincipal * monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) /
+                                 (Math.pow(1 + monthlyRate, totalPayments) - 1);
+            } else {
+                monthlyPayment = loanPrincipal / totalPayments;
+            }
+
+            document.getElementById('calc-down-pct').textContent = downPct;
+            document.getElementById('calc-down-amt').textContent = '$' + Math.round(downAmt).toLocaleString();
+            document.getElementById('calc-monthly').textContent = '$' + Math.round(monthlyPayment).toLocaleString() + ' / mo';
+        }
+
+        function inquireCurrentProperty() {
+            const title = activeModalProperty ? activeModalProperty.title : '';
+            closePropertyModal();
+            openViewingModal(null, title);
+        }
+
+        // ==========================================
+        // 5. PRIVATE VIEWING MODAL & TOAST SYSTEM
+        // ==========================================
+        function openViewingModal(advisorName = null, propertyTitle = null) {
+            const select = document.getElementById('viewing-property-select');
+            select.innerHTML = properties.map(p => 
+                `<option value="${p.title}" ${propertyTitle === p.title ? 'selected' : ''}>${p.title} (${p.priceFormatted})</option>`
+            ).join('') + `<option value="Off-Market Portfolio">Off-Market Private Portfolio Mandate</option>`;
+
+            const modal = document.getElementById('viewing-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            if (advisorName) {
+                showToast(`Connecting your request directly with ${advisorName}.`);
+            }
+        }
+
+        function closeViewingModal() {
+            const modal = document.getElementById('viewing-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function handleViewingModalSubmit(e) {
+            e.preventDefault();
+            closeViewingModal();
+            showToast('Private viewing request received. A Managing Partner will contact you shortly.');
+            e.target.reset();
+        }
+
+        function handleConciergeSubmit(e) {
+            e.preventDefault();
+            showToast('Confidential dossier submitted. Our Private Office will respond within 2 hours.');
+            e.target.reset();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto glass-card border border-gold-400/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm max-w-sm transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <div class="w-6 h-6 rounded-full bg-gold-400/20 text-gold-400 flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-check text-xs"></i>
+                </div>
+                <span class="leading-snug">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 350);
+            }, 4200);
+        }
+
+        // ==========================================
+        // 6. SCROLL EFFECTS & ANIMATED STATS COUNTERS
+        // ==========================================
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('glass-nav', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        let statsAnimated = false;
+        function initStatsObserver() {
+            const statsSection = document.getElementById('stats-section');
+            if (!statsSection) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !statsAnimated) {
+                        statsAnimated = true;
+                        document.querySelectorAll('.stat-counter').forEach(counter => {
+                            const target = parseFloat(counter.dataset.target);
+                            const decimals = parseInt(counter.dataset.decimals, 10);
+                            const duration = 1800;
+                            const startTime = performance.now();
+
+                            function updateCounter(now) {
+                                const elapsed = now - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                // Ease-out cubic
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                const currentVal = target * eased;
+                                counter.textContent = currentVal.toFixed(decimals);
+                                if (progress < 1) {
+                                    requestAnimationFrame(updateCounter);
+                                } else {
+                                    counter.textContent = target.toFixed(decimals);
+                                }
+                            }
+                            requestAnimationFrame(updateCounter);
+                        });
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            observer.observe(statsSection);
+        }
+
+        // Keyboard Escape Support for Modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePropertyModal();
+                closeViewingModal();
+            }
+        });
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            updateHeroSlideUI(0);
+            restartSlideTimer();
+            renderProperties();
+            initStatsObserver();
+        });
+    </script>
+</body>
+</html>
